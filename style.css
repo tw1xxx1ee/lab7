@@ -1,0 +1,261 @@
+/* === RESET & BASE === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'IBM Plex Mono', monospace;
+  background: #000;
+  color: #fff;
+  line-height: 1.6;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* === CONTAINER === */
+.container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+/* === TYPOGRAPHY === */
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.5px; }
+h1 { font-size: 3.2rem; }
+h2 { font-size: 1.8rem; margin-bottom: 2rem; text-align: center; }
+p { font-size: 1rem; opacity: 0.8; }
+
+/* === HEADER === */
+.header {
+  position: absolute; top: 0; left: 0; right: 0;
+  background: transparent; z-index: 1000; padding: 16px 0;
+  transition: all 0.3s ease;
+}
+.header.sticky {
+  position: fixed; background: rgba(0,0,0,0.95); padding: 8px 0;
+  border-bottom: 1px solid #333; box-shadow: 0 2px 10px rgba(255,255,255,0.1);
+  animation: slideDown 0.3s ease;
+}
+.header .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 600; font-size: 1.4rem; animation: fadeIn 1s ease; }
+.logo span { color: #fff; }
+.nav a {
+  color: #aaa; text-decoration: none; margin-left: 32px;
+  font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+  opacity: 0; animation: dropIn 0.5s ease forwards;
+}
+.nav a:nth-child(1) { animation-delay: 0.2s; }
+.nav a:nth-child(2) { animation-delay: 0.4s; }
+.nav a:nth-child(3) { animation-delay: 0.6s; }
+.nav a:nth-child(4) { animation-delay: 0.8s; }
+.nav a:hover { color: #fff; }
+
+/* === HERO === */
+.hero {
+  height: 100vh; display: flex; align-items: center; justify-content: center;
+  text-align: center; background: #000; position: relative;
+}
+.hero h1 { margin-bottom: 16px; animation: fadeIn 1s ease-out; }
+.vs { color: #fff; font-size: 2.8rem; margin: 0 12px; animation: pulse 2s infinite; }
+.tagline { font-size: 1.1rem; margin-bottom: 32px; opacity: 0.7; animation: fadeIn 1.2s ease-out; }
+.scroll-indicator { position: absolute; bottom: 32px; font-size: 1.4rem; animation: bounce 2s infinite; }
+
+/* === SECTION === */
+.section { padding: 120px 0; border-bottom: 1px dashed #222; }
+.section h2 { position: relative; display: inline-block; padding-bottom: 8px; }
+.section h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #fff; }
+
+/* === TABS === */
+.tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+.tab-btn {
+  background: transparent; border: 1px solid #444; color: #aaa;
+  padding: 10px 20px; font-family: inherit; font-size: 0.9rem;
+  cursor: pointer; transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.tab-btn.active { background: #fff; color: #000; border-color: #fff; transform: rotate(2deg) scale(1.05); }
+.tab-content {
+  display: none; background: #111; padding: 24px; border: 1px solid #333;
+  font-size: 0.9rem; line-height: 1.6; animation: fadeInScale 0.4s ease;
+}
+.tab-content.active { display: block; }
+pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+
+/* === SCROLL === */
+.scroll-links { text-align: center; margin: 32px 0; }
+.scroll-links a {
+  display: inline-block; margin: 0 12px; color: #aaa; text-decoration: none;
+  font-size: 0.9rem; padding: 8px 0; border-bottom: 1px solid transparent; transition: all 0.2s;
+}
+.scroll-links a:hover { color: #fff; border-color: #fff; }
+.scroll-boxes { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.box {
+  width: 180px; height: 120px; background: #111; border: 1px solid #444;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 0.8rem; text-align: center; cursor: pointer; transition: all 0.4s ease-in-out;
+}
+.box:hover { background: #222; border-color: #fff; transform: translateY(-4px) rotate(3deg); }
+
+/* === AJAX === */
+.btn {
+  display: block; margin: 0 auto 32px; padding: 12px 32px;
+  background: transparent; border: 1px solid #fff; color: #fff;
+  font-family: inherit; font-size: 0.9rem; cursor: pointer;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.btn::before {
+  content: ''; position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%; background: #fff; transition: left 0.3s; z-index: -1;
+}
+.btn:hover { color: #000; }
+.btn:hover::before { left: 0; }
+.btn.small { padding: 8px 20px; font-size: 0.8rem; margin-top: 16px; }
+
+#quote-carousel {
+  position: relative; max-width: 700px; margin: 32px auto 0; height: 140px; overflow: hidden;
+}
+.quote-item {
+  position: absolute; top: 0; left: 0; right: 0; background: #111; padding: 28px;
+  border: 1px solid #333; text-align: center; opacity: 0; transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+.quote-item.active { opacity: 1; transform: translateY(0); }
+.quote-item .text { font-size: 1.1rem; margin-bottom: 12px; opacity: 0.9; }
+.quote-item .author { font-size: 0.9rem; opacity: 0.7; }
+
+/* === UI === */
+.ui-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-bottom: 32px; }
+.ui-item { text-align: center; }
+
+/* Drag & Drop */
+.drag {
+  background: #222; border: 1px dashed #666; padding: 24px; margin-bottom: 12px;
+  cursor: grab; user-select: none; font-size: 0.9rem; transition: all 0.2s ease;
+  position: relative; z-index: 10;
+}
+.drag:active { cursor: grabbing; }
+.drag.dragging { opacity: 0.7; transform: scale(0.95); }
+.ui-draggable-dragging {
+  background: #333 !important; border: 1px solid #fff !important; color: #fff;
+  box-shadow: 0 12px 30px rgba(255,255,255,0.25) !important;
+  transform: rotate(5deg) scale(1.05) !important; z-index: 10000 !important; opacity: 0.95 !important;
+}
+.drop-zone {
+  background: #111; border: 2px dashed #666; padding: 48px; text-align: center;
+  margin-top: 32px; position: relative; overflow: hidden; transition: all 0.3s ease;
+}
+.drop-zone.ui-droppable-hover { background: #1a1a1a; border-color: #fff; transform: scale(1.02); }
+.drop-zone.success { background: #004d00 !important; border-color: #0f0 !important; transition: background 1.2s ease-out, border-color 0.3s; }
+.drop-zone p { transition: color 0.3s; margin: 0; font-weight: 500; }
+
+/* Datepicker */
+#datepicker { background: #111; border: 1px solid #444; color: #fff; padding: 12px; font-family: inherit; width: 100%; text-align: center; }
+.nothing-datepicker { background: #000 !important; border: 1px solid #333 !important; color: #fff !important; font-family: 'IBM Plex Mono', monospace !important; box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important; }
+.nothing-datepicker .ui-widget-header { background: #111 !important; border: none !important; color: #fff !important; }
+.nothing-datepicker .ui-state-default { background: #111 !important; border: 1px solid #444 !important; color: #aaa !important; }
+.nothing-datepicker .ui-state-highlight { background: #222 !important; color: #fff !important; }
+.nothing-datepicker .ui-state-active { background: #fff !important; color: #000 !important; }
+
+/* Custom Calendar */
+.custom-calendar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+.custom-calendar select {
+  background: #111; border: 1px solid #444; color: #fff; padding: 10px 12px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.9rem; border-radius: 0;
+  cursor: pointer; transition: all 0.25s ease; min-width: 80px; text-align: center; appearance: none;
+}
+.custom-calendar select:hover { border-color: #fff; background: #1a1a1a; }
+.custom-calendar select:focus { outline: none; border-color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,0.1); }
+.custom-output { margin: 12px 0 0; font-size: 0.9rem; color: #0f0; text-align: center; font-weight: 500; opacity: 0; animation: fadeIn 0.4s ease forwards; }
+.note { text-align: center; font-size: 0.8rem; opacity: 0.6; font-style: italic; }
+
+/* === FOOTER === */
+.footer { padding: 60px 0; text-align: center; font-size: 0.8rem; opacity: 0.6; }
+
+/* === АНИМАЦИИ === */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInScale { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes dropIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* === SCROLL REVEAL === */
+.section { opacity: 0; transition: all 0.6s ease; }
+.section.visible { opacity: 1; }
+.section:nth-child(odd) { transform: translateX(-50px); }
+.section:nth-child(odd).visible { transform: translateX(0); }
+.section:nth-child(even) { transform: translateX(50px); }
+.section:nth-child(even).visible { transform: translateX(0); }
+
+/* === АДАПТИВ === */
+@media (max-width: 768px) {
+  .nav { display: none; }
+  h1 { font-size: 2.4rem; }
+  .hero { padding: 0 20px; }
+}
+/* === ПРОСТАЯ СТИЛЬНАЯ СТРЕЛКА === */
+.scroll-arrow {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  opacity: 0.6;
+  animation: float 2s ease-in-out infinite;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.scroll-arrow:hover {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.15);
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.2));
+}
+.scroll-arrow svg {
+  width: 100%;
+  height: 100%;
+}
+.scroll-arrow path {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: draw 1.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-6px); }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* === ПРЫГАЮЩАЯ СТРЕЛКА С АНИМАЦИЕЙ НОЖКИ === */
+.bounce-arrow {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.bounce-arrow .head,
+.bounce-arrow .leg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Верхняя часть (стрелка) — статичная */
+.bounce-arrow .head {
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40"><path d="M16 2 L16 28 M8 20 L16 28 L24 20" fill="none" stroke="%23fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>') center top / contain no-repeat;
+  height: 28px;
+  top: 0;
+}
+
+/* Прыжок всей стрелки при клике */
+.bounce-arrow:active {
+  animation: clickJump 0.4s ease;
+}
+
+
+

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Code. Pure. Nothing.</title>
+
+  <!-- Шрифт -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- jQuery + jQuery UI -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">LAB<span>7</span></div>
+      <nav class="nav">
+        <a href="#tabs">TABS</a>
+        <a href="#scroll">SCROLL</a>
+        <a href="#ajax">AJAX</a>
+        <a href="#ui">UI</a>
+      </nav>
+    </div>
+  </header>
+
+ <!-- Hero -->
+<section id="hero" class="hero">
+  <div class="container">
+    <h1>jQuery <span class="vs">VS</span> Vanilla</h1>
+    <p class="tagline">Write less. Do more. Or nothing at all.</p>
+    <div class="bounce-arrow">
+      <div class="head"></div>
+      <div class="leg"></div>
+    </div>
+  </div>
+</section>
+
+  <!-- Tabs -->
+  <section id="tabs" class="section">
+    <div class="container">
+      <h2>TABS</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-1">jQuery</button>
+        <button class="tab-btn" data-tab="tab-2">Vanilla</button>
+        <button class="tab-btn" data-tab="tab-3">Diff</button>
+      </div>
+      <div class="tab-content active" id="tab-1"><pre><code>$('.tab-btn').on('click', ...) → active</code></pre></div>
+      <div class="tab-content" id="tab-2"><pre><code>querySelectorAll → forEach → classList</code></pre></div>
+      <div class="tab-content" id="tab-3"><pre><code>jQuery: 5 строк<br>Vanilla: 8 строк<br>→ Vanilla быстрее</code></pre></div>
+    </div>
+  </section>
+
+  <!-- Scroll -->
+  <section id="scroll" class="section">
+    <div class="container">
+      <h2>SCROLL</h2>
+      <p>Smooth anchor navigation</p>
+      <div class="scroll-links">
+        <a href="#hero">Up Arrow TOP</a>
+        <a href="#tabs">TABS</a>
+        <a href="#ajax">AJAX</a>
+      </div>
+      <div class="scroll-boxes">
+        <div class="box" data-target="#hero">jQuery<br>.animate()</div>
+        <div class="box" data-target="#tabs">Vanilla<br>scrollIntoView()</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AJAX -->
+  <section id="ajax" class="section">
+    <div class="container">
+      <h2>AJAX</h2>
+      <button id="loadQuote" class="btn">LOAD QUOTES</button>
+      <div id="quote-carousel">
+        <blockquote id="quote-1" class="quote-item active">
+          <p class="text">Press button...</p>
+          <cite class="author">—</cite>
+        </blockquote>
+        <blockquote id="quote-2" class="quote-item">
+          <p class="text">—</p>
+          <cite class="author">—</cite>
+        </blockquote>
+        <blockquote id="quote-3" class="quote-item">
+          <p class="text">—</p>
+          <cite class="author">—</cite>
+        </blockquote>
+      </div>
+      <button id="nextQuote" class="btn small" style="display:none;">NEXT</button>
+    </div>
+  </section>
+
+  <!-- UI -->
+  <section id="ui" class="section">
+    <div class="container">
+      <h2>UI</h2>
+      <div class="ui-grid">
+        <div class="ui-item">
+          <div id="draggable" class="drag">DRAG ME</div>
+          <small>jQuery UI</small>
+        </div>
+        <div class="ui-item">
+          <input type="text" id="datepicker" placeholder="DATE">
+          <small>jQuery UI</small>
+        </div>
+        <div class="ui-item">
+          <h3>CUSTOM CALENDAR</h3>
+          <div class="custom-calendar">
+            <select id="custom-year"></select>
+            <select id="custom-month"></select>
+            <select id="custom-day"></select>
+          </div>
+          <p id="custom-date" class="custom-output">Selected: --</p>
+        </div>
+      </div>
+      <div id="dropzone" class="drop-zone">
+        <p>DROP HERE</p>
+      </div>
+      <p class="note">Vanilla = 50+ lines. UI = 1 line. Now with drop zone!</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Lab 7 • jQuery vs Vanilla • Nothing OS Style</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
